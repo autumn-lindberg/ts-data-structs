@@ -64,12 +64,66 @@ class LinkedList<T> {
     currentNode!.next = block;
   }
 
+  public insertAt(data: T, position: number): boolean {
+    let block: ListNode<T> = new ListNode<T>(data);
+    let currentNode: ListNode<T> | null = this.head;
+
+    if (!this.head) {
+      this.head = block;
+      return true;
+    }
+    // stop at position before where you want it inserted
+    for (let i = 1; i < position - 1; i++) {
+      if (!currentNode) return false;
+      else {
+        currentNode = currentNode.next;
+      }
+    }
+    // insert
+    block!.next = currentNode!.next;
+    currentNode!.next = block;
+    return true;
+  }
+
+  public removeAt(index: number): boolean {
+    let currentNode: ListNode<T> | null = this.head;
+
+    for (let i = 1; i < index - 1; i++) {
+      if (!currentNode) return false;
+      else {
+        currentNode = currentNode.next;
+      }
+    }
+
+    // remove
+    currentNode!.next = currentNode!.next!.next;
+    return true;
+  }
+
+  public find(data: string): boolean {
+    let currentNode: ListNode<T> | null = this.head;
+    while (currentNode != null) {
+      for (let property in currentNode.data) {
+        if (data == currentNode.data[property]) {
+          console.log("Found " + data);
+          return true;
+        }
+      }
+      currentNode = currentNode.next;
+    }
+    console.log(data + " not found");
+    return false;
+  }
+
   public print(): void {
     let currentNode: ListNode<T> | null = this.head;
+    let i = 0;
     while (currentNode != null) {
       console.table(currentNode.data);
       currentNode = currentNode.next;
+      i++;
     }
+    console.log("Number of Entries = " + i);
   }
 }
 
@@ -82,7 +136,14 @@ data.forEach((book: any) => {
   myList.append(dataPoint);
 });
 
+let b: Book = new Book(1, "Test");
+myList.insertAt(b, 3);
+myList.removeAt(4);
+
 myList.print();
+
+myList.find("The Breaking of the Fellowship");
+myList.find("not findable");
 
 export default function DataStructs() {
   return <h3 className={Styles.subtitle}>Linked List</h3>;
