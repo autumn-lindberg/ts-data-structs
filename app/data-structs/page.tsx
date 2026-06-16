@@ -125,26 +125,47 @@ class LinkedList<T> {
     }
     console.log("Number of Entries = " + i);
   }
+
+  public render(): string {
+    let renderString = "";
+    let currentNode: ListNode<T> | null = this.head;
+    while (currentNode != null) {
+      for (let property in currentNode!.data) {
+        renderString += "<br/>";
+        // keyof T gives T's shape, as says property takes that shape
+        renderString += currentNode!.data[property as keyof T];
+        renderString += "<br/>";
+      }
+      currentNode = currentNode.next;
+    }
+    return renderString;
+  }
 }
 
-let data = await getData();
+export default async function Page() {
+  let data = await getData();
 
-const myList = new LinkedList<Book>();
+  const myList = new LinkedList<Book>();
 
-data.forEach((book: any) => {
-  let dataPoint = new Book(book._id, book.chapterName);
-  myList.append(dataPoint);
-});
+  data.forEach((book: any) => {
+    let dataPoint = new Book(book._id, book.chapterName);
+    myList.append(dataPoint);
+  });
 
-let b: Book = new Book(1, "Test");
-myList.insertAt(b, 3);
-myList.removeAt(4);
+  let b: Book = new Book(1, "Test");
+  myList.insertAt(b, 3);
+  myList.removeAt(4);
 
-myList.print();
+  myList.print();
 
-myList.find("The Breaking of the Fellowship");
-myList.find("not findable");
+  myList.find("The Breaking of the Fellowship");
+  myList.find("not findable");
 
-export default function DataStructs() {
-  return <h3 className={Styles.subtitle}>Linked List</h3>;
+  return (
+    <div>
+      <h3 className={Styles.subtitle}>Linked List</h3>
+      <br />
+      <div dangerouslySetInnerHTML={{ __html: <p>{myList.render()} </p> }} />
+    </div>
+  );
 }
